@@ -37,6 +37,8 @@ class Filters extends BaseFilters
         'superadmin'    => \App\Filters\SuperAdminFilter::class,
         'business'      => \App\Filters\BusinessFilter::class,
         'client'        => \App\Filters\ClientFilter::class,
+        'perm'          => \App\Filters\PermissionFilter::class,
+        'apiauth'       => \App\Filters\ApiAuthFilter::class,
     ];
 
     /**
@@ -76,12 +78,12 @@ class Filters extends BaseFilters
     public array $globals = [
         'before' => [
             // 'honeypot',
-            // 'csrf',
-            // 'invalidchars',
+            'csrf' => ['except' => ['api/*', 'webhooks/*']],
+            'invalidchars',
         ],
         'after' => [
             // 'honeypot',
-            // 'secureheaders',
+            'secureheaders',
         ],
     ];
 

@@ -4,7 +4,10 @@
 
 <?= $this->section('content') ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h3 class="text-dark font-weight-bold mb-0">Carteira de Vacinação</h3>
+    <div>
+        <h3 class="text-dark fw-bold mb-0">Carteira de Vacinação (Global)</h3>
+        <span class="small text-muted">Válida para todos os seus pets em qualquer estabelecimento parceiro.</span>
+    </div>
     <a href="/meu-pet/vaccines/new" class="btn btn-premium btn-sm">
         <i class="fas fa-plus me-1"></i> Adicionar Vacina
     </a>
@@ -12,7 +15,14 @@
 
 <?php if (session()->getFlashdata('success')): ?>
     <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
-        <i class="fas fa-check-circle me-2"></i> <?= session()->getFlashdata('success') ?>
+        <i class="fas fa-check-circle me-2"></i> <?= esc(session()->getFlashdata('success')) ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<?php endif; ?>
+
+<?php if (session()->getFlashdata('error')): ?>
+    <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i> <?= esc(session()->getFlashdata('error')) ?>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 <?php endif; ?>
@@ -36,8 +46,8 @@
                 <?php if (count($vaccines) > 0): ?>
                     <?php foreach ($vaccines as $vac): ?>
                         <tr>
-                            <td><strong class="text-dark"><?= $vac->pet_name ?></strong></td>
-                            <td><div class="fw-bold text-dark"><?= $vac->vaccine_name ?></div></td>
+                            <td><strong class="text-dark"><?= esc($vac->pet_name) ?></strong></td>
+                            <td><div class="fw-bold text-dark"><?= esc($vac->vaccine_name) ?></div></td>
                             <td class="text-secondary"><?= date('d/m/Y', strtotime($vac->application_date)) ?></td>
                             <td class="fw-semibold text-dark"><?= date('d/m/Y', strtotime($vac->expiration_date)) ?></td>
                             <td>
@@ -56,11 +66,11 @@
                             </td>
                             <td class="text-end">
                                 <?php if ($vac->proof_file): ?>
-                                    <a href="<?= $vac->proof_file ?>" target="_blank" class="btn btn-outline-dark btn-sm me-2" style="border-radius: 8px;">
+                                    <a href="<?= esc($vac->proof_file) ?>" target="_blank" class="btn btn-outline-dark btn-sm me-2" style="border-radius: 8px;">
                                         <i class="fas fa-file-pdf"></i> Ver Anexo
                                     </a>
                                 <?php endif; ?>
-                                <form action="/meu-pet/vaccines/delete/<?= $vac->id ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja remover esta vacina do histórico?')">
+                                <form action="/meu-pet/vaccines/delete/<?= (int) $vac->id ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja remover esta vacina do histórico?')">
                                     <?= csrf_field() ?>
                                     <button type="submit" class="btn btn-outline-danger btn-sm" style="border-radius: 8px;">
                                         <i class="fas fa-trash"></i>

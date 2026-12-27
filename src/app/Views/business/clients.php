@@ -12,14 +12,14 @@
 
 <?php if (session()->getFlashdata('success')): ?>
     <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
-        <i class="fas fa-check-circle me-2"></i> <?= session()->getFlashdata('success') ?>
+        <i class="fas fa-check-circle me-2"></i> <?= esc(session()->getFlashdata('success')) ?>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 <?php endif; ?>
 
 <?php if (session()->getFlashdata('error')): ?>
     <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
-        <i class="fas fa-exclamation-triangle me-2"></i> <?= session()->getFlashdata('error') ?>
+        <i class="fas fa-exclamation-triangle me-2"></i> <?= esc(session()->getFlashdata('error')) ?>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 <?php endif; ?>
@@ -44,17 +44,17 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-2" style="width: 32px; height: 32px; font-size: 0.85rem; background: var(--primary-gradient) !important;">
-                                        <?= strtoupper(substr($client->name, 0, 1)) ?>
+                                        <?= esc(strtoupper(substr($client->name, 0, 1))) ?>
                                     </div>
-                                    <div class="fw-bold text-dark"><?= $client->name ?></div>
+                                    <div class="fw-bold text-dark"><?= esc($client->name) ?></div>
                                 </div>
                             </td>
-                            <td><?= $client->cpf ?? 'Não inf.' ?></td>
-                            <td><?= $client->email ?></td>
-                            <td class="text-success"><i class="fab fa-whatsapp me-1"></i> <?= $client->phone ?? 'S/N' ?></td>
+                            <td><?= esc($client->cpf ?: 'Não inf.') ?></td>
+                            <td><?= esc($client->email) ?></td>
+                            <td class="text-success"><i class="fab fa-whatsapp me-1"></i> <?= esc($client->phone ?: 'S/N') ?></td>
                             <td><?= date('d/m/Y', strtotime($client->created_at)) ?></td>
                             <td class="text-end">
-                                <a href="/business/clients/edit/<?= $client->id ?>" class="btn btn-outline-dark btn-sm" style="border-radius: 8px;">
+                                <a href="/business/clients/edit/<?= (int) $client->id ?>" class="btn btn-outline-dark btn-sm" style="border-radius: 8px;">
                                     <i class="fas fa-edit me-1"></i> Editar
                                 </a>
                             </td>

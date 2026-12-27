@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $this->renderSection('title') ?> | Maszkot SaaS Admin</title>
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="/img/favicon.png">
+    <link rel="apple-touch-icon" href="/img/favicon.png">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Bootstrap 5 -->
@@ -249,8 +252,9 @@
 
     <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
-        <div class="sidebar-brand">
-            <i class="fas fa-paw"></i> Maszkot SaaS
+        <div class="sidebar-brand" style="-webkit-text-fill-color: initial; background: none;">
+            <img src="/img/logo-dark-bg.png" alt="Maszkot" style="height: 30px; width: auto;">
+            <span class="badge bg-warning text-dark" style="font-size: 0.65rem; letter-spacing: 0.05em;">SAAS</span>
         </div>
         <ul class="sidebar-menu">
             <?php 
@@ -277,10 +281,30 @@
                     <i class="fas fa-wallet"></i> Financeiro SaaS
                 </a>
             </li>
+            <li class="sidebar-item <?= $segment == 'settings' ? 'active' : '' ?>">
+                <a href="/super-admin/settings" class="sidebar-link">
+                    <i class="fas fa-building-columns"></i> Asaas & IA Moderação
+                </a>
+            </li>
+            <li class="sidebar-item <?= $segment == 'reviews' ? 'active' : '' ?>">
+                <a href="/super-admin/reviews" class="sidebar-link">
+                    <i class="fas fa-shield-cat"></i> Moderação Reviews
+                </a>
+            </li>
+            <li class="sidebar-item <?= $segment == 'emails' ? 'active' : '' ?>">
+                <a href="/super-admin/emails" class="sidebar-link">
+                    <i class="fas fa-envelopes-bulk"></i> Fila de E-mails
+                </a>
+            </li>
+            <li class="sidebar-item <?= $segment == 'audit' ? 'active' : '' ?>">
+                <a href="/super-admin/audit" class="sidebar-link">
+                    <i class="fas fa-shield-halved"></i> Auditoria Global
+                </a>
+            </li>
         </ul>
         <div class="p-3 border-top" style="border-color: #1e293b;">
-            <a href="/logout" class="btn btn-outline-danger w-100 rounded-3 py-2">
-                <i class="fas fa-sign-out-alt me-2"></i> Sair do Painel
+            <a href="/super-admin/logout" class="btn btn-outline-danger w-100 rounded-3 py-2">
+                <i class="fas fa-sign-out-alt me-2"></i> Sair do Super Admin
             </a>
         </div>
     </div>

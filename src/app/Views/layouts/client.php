@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $this->renderSection('title') ?> | Maszkot Tutor</title>
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="/img/favicon.png">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Maszkot Pet">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Bootstrap 5 -->
@@ -11,14 +19,22 @@
     <!-- FontAwesome 6 -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     
+    <?php
+        $cliPrimary = \App\Libraries\TenantHelper::sanitizeHexColor(\App\Libraries\AuthSession::client('active_primary_color'), '#f43f5e');
+        $cliSecondary = \App\Libraries\TenantHelper::sanitizeHexColor(\App\Libraries\AuthSession::client('active_secondary_color'), '#db2777');
+        $cliContrast = \App\Libraries\TenantHelper::contrastTextColor($cliPrimary);
+        $cliLogo = \App\Libraries\AuthSession::client('active_logo');
+        $cliSlug = \App\Libraries\AuthSession::client('active_slug');
+    ?>
     <style>
         :root {
             --bg-color: #f1f5f9;
             --navbar-bg: #ffffff;
             --card-bg: #ffffff;
             --border-color: #e2e8f0;
-            --primary: #f43f5e;
-            --primary-hover: #e11d48;
+            --primary: <?= esc($cliPrimary) ?>;
+            --primary-hover: <?= esc($cliSecondary) ?>;
+            --primary-contrast: <?= esc($cliContrast) ?>;
             --text-main: #0f172a;
             --text-muted: #64748b;
         }
@@ -33,12 +49,13 @@
             overflow-x: hidden;
         }
 
-        /* Sidebar styling - Elegant dark sidebar */
+        /* Sidebar styling - Elegant dark sidebar with guaranteed internal scroll */
         .sidebar {
             width: 260px;
             background: #0f172a;
             border-right: 1px solid #1e293b;
-            min-height: 100vh;
+            height: 100vh;
+            max-height: 100vh;
             position: fixed;
             left: 0;
             top: 0;
@@ -49,23 +66,22 @@
         }
 
         .sidebar-brand {
-            padding: 24px;
-            font-size: 1.6rem;
-            font-weight: 800;
-            background: linear-gradient(to right, #f43f5e, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            padding: 20px 22px;
             border-bottom: 1px solid #1e293b;
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-shrink: 0;
         }
 
         .sidebar-menu {
             list-style: none;
-            padding: 20px 10px;
+            padding: 16px 10px 24px;
             margin: 0;
-            flex-grow: 1;
+            flex: 1 1 auto;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #334155 transparent;
         }
 
         .sidebar-item {
@@ -164,9 +180,9 @@
         }
 
         .btn-premium {
-            background: linear-gradient(135deg, var(--primary) 0%, #db2777 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
             border: none;
-            color: white;
+            color: var(--primary-contrast);
             border-radius: 10px;
             padding: 8px 18px;
             font-weight: 600;
@@ -175,8 +191,8 @@
 
         .btn-premium:hover {
             transform: translateY(-1px);
-            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.4);
-            color: #fff;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2);
+            color: var(--primary-contrast);
         }
 
         /* Form Controls Contrast Fixes */
@@ -217,17 +233,19 @@
 
     <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
-        <div class="sidebar-brand">
-            <i class="fas fa-paw"></i> Meu Pet
+        <div class="sidebar-brand" style="-webkit-text-fill-color: initial; background: none;">
+            <img src="/img/logo-dark-bg.png" alt="Maszkot" style="height: 30px; width: auto;">
+            <span class="badge bg-danger bg-opacity-75 text-white" style="font-size: 0.65rem;">TUTOR</span>
         </div>
         <ul class="sidebar-menu">
             <?php 
                 $uri = service('uri');
                 $segment = $uri->getSegment(2);
             ?>
-            <li class="sidebar-item <?= ($segment == 'dashboard' || $segment == '') ? 'active' : '' ?>">
+            <li class="px-3 pb-1 text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.08em; color: #64748b;">Passaporte do Pet (Global)</li>
+            <li class="sidebar-item <?= ($segment == 'dashboard' || $segment == '' || $segment == 'pet') ? 'active' : '' ?>">
                 <a href="/meu-pet/dashboard" class="sidebar-link">
-                    <i class="fas fa-shield-dog"></i> Dashboard & Pets
+                    <i class="fas fa-shield-dog"></i> Meus Pets & Resumo
                 </a>
             </li>
             <li class="sidebar-item <?= $segment == 'vaccines' ? 'active' : '' ?>">
@@ -235,9 +253,25 @@
                     <i class="fas fa-syringe"></i> Vacinação Digital
                 </a>
             </li>
+            <li class="sidebar-item <?= $segment == 'mapa' ? 'active' : '' ?>">
+                <a href="/meu-pet/mapa" class="sidebar-link">
+                    <i class="fas fa-map-marked-alt"></i> Mapa de Parceiros
+                </a>
+            </li>
+            <li class="sidebar-item <?= $segment == 'appointments' ? 'active' : '' ?>">
+                <a href="/meu-pet/appointments" class="sidebar-link">
+                    <i class="fas fa-calendar-check"></i> Meus Agendamentos
+                </a>
+            </li>
+            <li class="sidebar-item <?= $segment == 'reviews' ? 'active' : '' ?>">
+                <a href="/meu-pet/reviews" class="sidebar-link">
+                    <i class="fas fa-star"></i> Avaliações
+                </a>
+            </li>
+            <li class="px-3 pt-3 pb-1 text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.08em; color: #64748b;">Serviços & Financeiro</li>
             <li class="sidebar-item <?= $segment == 'timeline' ? 'active' : '' ?>">
                 <a href="/meu-pet/timeline" class="sidebar-link">
-                    <i class="fas fa-clock-rotate-left"></i> Histórico / Linha do Tempo
+                    <i class="fas fa-clock-rotate-left"></i> Linha do Tempo
                 </a>
             </li>
             <li class="sidebar-item <?= $segment == 'spending' ? 'active' : '' ?>">
@@ -247,9 +281,12 @@
             </li>
         </ul>
         <div class="p-3 border-top" style="border-color: #1e293b;">
-            <a href="/logout" class="btn btn-outline-danger w-100 rounded-3 py-2">
-                <i class="fas fa-sign-out-alt me-2"></i> Sair do Portal
-            </a>
+            <button type="button" id="pwaInstallBtn" class="btn btn-primary btn-sm w-100 rounded-3 py-2 mb-2 d-none fw-semibold">
+                <i class="fas fa-mobile-screen-button me-2"></i> Instalar App no Celular
+            </button>
+            <button type="button" id="pwaNotifyBtn" class="btn btn-outline-light btn-sm w-100 rounded-3 py-2" style="border-color: #334155;">
+                <i class="fas fa-bell me-2"></i> Ativar Alertas
+            </button>
         </div>
     </div>
 
@@ -261,14 +298,55 @@
                 <button class="btn btn-outline-dark d-lg-none me-3" id="sidebarToggle">
                     <i class="fas fa-bars"></i>
                 </button>
-                <h5 class="mb-0 text-dark fw-bold d-none d-md-inline-block">Maszkot Tutor: <span class="text-secondary fw-normal"><?= session()->get('client_name') ?></span></h5>
+                <?php
+                    $clientName = (string) \App\Libraries\AuthSession::client('client_name');
+                    $clientEmail = (string) \App\Libraries\AuthSession::client('client_email');
+                    $activeCompany = \App\Libraries\AuthSession::client('active_company_name');
+                ?>
+                <h5 class="mb-0 text-dark fw-bold d-none d-md-inline-block">Maszkot Tutor: <span class="text-secondary fw-normal"><?= esc($clientName) ?></span></h5>
             </div>
             
             <div class="d-flex align-items-center gap-3">
-                <span class="d-none d-sm-inline-block text-secondary small">Estabelecimento Ativo: <strong class="text-dark"><?= session()->get('active_company_name') ?></strong></span>
+                <?php if ($activeCompany): ?>
+                    <div class="d-none d-sm-flex align-items-center gap-2 px-3 py-1 rounded-pill border" style="background: #f8fafc;">
+                        <?php if (!empty($cliLogo)): ?>
+                            <img src="<?= esc($cliLogo) ?>" alt="<?= esc($activeCompany) ?>" class="rounded-circle" style="width: 24px; height: 24px; object-fit: cover;">
+                        <?php else: ?>
+                            <span class="rounded-circle d-inline-block" style="width: 12px; height: 12px; background: var(--primary);"></span>
+                        <?php endif; ?>
+                        <span class="small text-dark fw-semibold"><?= esc($activeCompany) ?></span>
+                        <?php if (!empty($cliSlug)): ?>
+                            <a href="/<?= esc($cliSlug) ?>/agendar" class="badge bg-primary text-white text-decoration-none rounded-pill ms-1" title="Agendar Online">Agendar</a>
+                        <?php endif; ?>
+                    </div>
+                <?php else: ?>
+                    <a href="/meu-pet/mapa" class="d-none d-sm-inline-block badge bg-primary bg-opacity-10 text-primary text-decoration-none border px-3 py-2 rounded-pill">
+                        <i class="fas fa-map-pin me-1"></i> Encontrar Parceiro
+                    </a>
+                <?php endif; ?>
                 
-                <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary) 0%, #db2777 100%) !important;">
-                    <?= strtoupper(substr(session()->get('client_name'), 0, 2)) ?>
+                <button type="button" onclick="window.mzStartModuleTour && window.mzStartModuleTour()" class="btn btn-outline-primary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px;" title="Ver guia desta tela">
+                    <i class="fas fa-question fa-xs"></i>
+                </button>
+
+                <div class="dropdown">
+                    <button class="btn p-0 border-0 d-flex align-items-center gap-2 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="avatar rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%); color: var(--primary-contrast);">
+                            <?= esc(strtoupper(substr($clientName, 0, 2))) ?>
+                        </div>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 p-2" style="min-width: 235px;">
+                        <li class="px-3 py-2 border-bottom mb-1">
+                            <div class="fw-bold text-dark small"><?= esc($clientName) ?></div>
+                            <div class="text-muted" style="font-size: 0.75rem;"><?= esc($clientEmail) ?></div>
+                        </li>
+                        <li><a class="dropdown-item rounded-3 py-2 small" href="/meu-pet/account"><i class="fas fa-user-gear text-primary me-2"></i> Minha Conta & Privacidade</a></li>
+                        <li><a class="dropdown-item rounded-3 py-2 small" href="/meu-pet/appointments"><i class="fas fa-calendar-check text-info me-2"></i> Meus Agendamentos</a></li>
+                        <li><a class="dropdown-item rounded-3 py-2 small" href="/meu-pet/reviews"><i class="fas fa-star text-warning me-2"></i> Minhas Avaliações</a></li>
+                        <li><a class="dropdown-item rounded-3 py-2 small" href="/meu-pet/help"><i class="fas fa-book-open text-primary me-2"></i> Guia Rápido & Ajuda</a></li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li><a class="dropdown-item rounded-3 py-2 small text-danger fw-semibold" href="/meu-pet/logout"><i class="fas fa-sign-out-alt me-2"></i> Sair da Conta</a></li>
+                    </ul>
                 </div>
             </div>
         </nav>
@@ -289,6 +367,52 @@
                 sidebar.classList.toggle('active');
             });
         }
+
+        // PWA Service Worker & Install Prompt
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
+
+        let deferredPwaPrompt = null;
+        const installBtn = document.getElementById('pwaInstallBtn');
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+            if (installBtn) installBtn.classList.remove('d-none');
+        });
+        if (installBtn) {
+            installBtn.addEventListener('click', async () => {
+                if (!deferredPwaPrompt) return;
+                deferredPwaPrompt.prompt();
+                await deferredPwaPrompt.userChoice;
+                deferredPwaPrompt = null;
+                installBtn.classList.add('d-none');
+            });
+        }
+
+        // Browser Notifications permission for Pet Ready / Reminder alerts
+        const notifyBtn = document.getElementById('pwaNotifyBtn');
+        if (notifyBtn) {
+            if (!('Notification' in window)) {
+                notifyBtn.classList.add('d-none');
+            } else if (Notification.permission === 'granted') {
+                notifyBtn.innerHTML = '<i class="fas fa-bell text-success me-2"></i> Alertas Ativos';
+                notifyBtn.disabled = true;
+            } else {
+                notifyBtn.addEventListener('click', async () => {
+                    const perm = await Notification.requestPermission();
+                    if (perm === 'granted') {
+                        notifyBtn.innerHTML = '<i class="fas fa-bell text-success me-2"></i> Alertas Ativos';
+                        notifyBtn.disabled = true;
+                        new Notification('Maszkot Tutor', {
+                            body: 'Alertas ativados! Você será avisado quando seu pet estiver pronto para retirada.',
+                            icon: '/img/icon-192.png'
+                        });
+                    }
+                });
+            }
+        }
     </script>
+    <?= view('partials/guided_tour', ['tourPortal' => 'client']) ?>
 </body>
 </html>

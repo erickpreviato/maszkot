@@ -8,6 +8,10 @@
         <div class="dashboard-card">
             <h4 class="text-dark fw-bold mb-4"><i class="fas fa-user-plus text-primary me-2"></i> Cadastrar Tutor</h4>
 
+            <?php if (session()->getFlashdata('error')): ?>
+                <div class="alert alert-danger mb-3"><?= esc(session()->getFlashdata('error')) ?></div>
+            <?php endif; ?>
+
             <form action="/business/clients/new" method="post">
                 <?= csrf_field() ?>
                 

@@ -43,28 +43,67 @@ class DatabaseSeeder extends Seeder
         // 2. SEED TENANTS
         $tenants = [
             [
-                'company_name' => 'Maszkot Petshop Centro',
-                'cnpj_cpf'     => '12.345.678/0001-99',
-                'status'       => 'active',
-                'plan_id'      => 2, // Intermediário
-                'created_at'   => date('Y-m-d H:i:s', strtotime('-3 months')),
-                'updated_at'   => date('Y-m-d H:i:s', strtotime('-3 months'))
+                'company_name'        => 'Maszkot Petshop Centro',
+                'slug'                => 'maszkot-petshop-centro',
+                'segment'             => 'petshop',
+                'cnpj_cpf'            => '12.345.678/0001-99',
+                'phone'               => '11999990001',
+                'address'             => 'Av. Paulista, 1000 - Bela Vista, São Paulo/SP',
+                'city'                => 'São Paulo',
+                'state'               => 'SP',
+                'latitude'            => -23.5649170,
+                'longitude'           => -46.6520100,
+                'opening_hours'       => 'Seg a Sáb: 08:00 às 19:00',
+                'bio'                 => 'Banho, tosa e cuidado veterinário com todo carinho para o seu melhor amigo.',
+                'primary_color'       => '#4f46e5',
+                'secondary_color'     => '#7c3aed',
+                'status'              => 'active',
+                'subscription_status' => 'active',
+                'plan_id'             => 2, // Intermediário
+                'created_at'          => date('Y-m-d H:i:s', strtotime('-3 months')),
+                'updated_at'          => date('Y-m-d H:i:s', strtotime('-3 months'))
             ],
             [
-                'company_name' => 'Hotel & Creche Maszkot Beach',
-                'cnpj_cpf'     => '98.765.432/0001-00',
-                'status'       => 'active',
-                'plan_id'      => 3, // Pro
-                'created_at'   => date('Y-m-d H:i:s', strtotime('-2 months')),
-                'updated_at'   => date('Y-m-d H:i:s', strtotime('-2 months'))
+                'company_name'        => 'Hotel & Creche Maszkot Beach',
+                'slug'                => 'hotel-creche-maszkot-beach',
+                'segment'             => 'hotel_creche',
+                'cnpj_cpf'            => '98.765.432/0001-00',
+                'phone'               => '11999990002',
+                'address'             => 'Av. Pres. Wilson, 450 - Gonzaga, Santos/SP',
+                'city'                => 'Santos',
+                'state'               => 'SP',
+                'latitude'            => -23.9678820,
+                'longitude'           => -46.3350420,
+                'opening_hours'       => 'Todos os dias: 07:00 às 20:00',
+                'bio'                 => 'Hospedagem premium e daycare monitorado com área verde e diversão garantida.',
+                'primary_color'       => '#0d9488',
+                'secondary_color'     => '#0284c7',
+                'status'              => 'active',
+                'subscription_status' => 'active',
+                'plan_id'             => 3, // Pro
+                'created_at'          => date('Y-m-d H:i:s', strtotime('-2 months')),
+                'updated_at'          => date('Y-m-d H:i:s', strtotime('-2 months'))
             ],
             [
-                'company_name' => 'Clínica Veterinária Maszkot Hills',
-                'cnpj_cpf'     => '45.678.901/0001-22',
-                'status'       => 'suspended', // Suspensa por faturamento
-                'plan_id'      => 1, // Básico
-                'created_at'   => date('Y-m-d H:i:s', strtotime('-5 months')),
-                'updated_at'   => date('Y-m-d H:i:s', strtotime('-5 months'))
+                'company_name'        => 'Clínica Veterinária Maszkot Hills',
+                'slug'                => 'clinica-veterinaria-maszkot-hills',
+                'segment'             => 'clinica',
+                'cnpj_cpf'            => '45.678.901/0001-22',
+                'phone'               => '11999990003',
+                'address'             => 'Rua das Palmeiras, 80 - Batel, Curitiba/PR',
+                'city'                => 'Curitiba',
+                'state'               => 'PR',
+                'latitude'            => -25.4420140,
+                'longitude'           => -49.2861250,
+                'opening_hours'       => 'Seg a Sex: 08:00 às 18:00',
+                'bio'                 => 'Clínica veterinária completa.',
+                'primary_color'       => '#e11d48',
+                'secondary_color'     => '#f97316',
+                'status'              => 'suspended', // Suspensa por faturamento
+                'subscription_status' => 'suspended',
+                'plan_id'             => 1, // Básico
+                'created_at'          => date('Y-m-d H:i:s', strtotime('-5 months')),
+                'updated_at'          => date('Y-m-d H:i:s', strtotime('-5 months'))
             ]
         ];
         $db->table('tenants')->insertBatch($tenants);
@@ -143,6 +182,16 @@ class DatabaseSeeder extends Seeder
         ];
         $db->table('users')->insertBatch($users);
 
+        // 3b. SEED USER_TENANTS (multi-unit ownership mapping)
+        $userTenants = [
+            ['user_id' => 2, 'tenant_id' => 1, 'role' => 'admin', 'employee_role' => null, 'created_at' => date('Y-m-d H:i:s', strtotime('-3 months'))],
+            ['user_id' => 3, 'tenant_id' => 1, 'role' => 'employee', 'employee_role' => 'groomer', 'created_at' => date('Y-m-d H:i:s', strtotime('-2 months'))],
+            ['user_id' => 4, 'tenant_id' => 1, 'role' => 'employee', 'employee_role' => 'veterinarian', 'created_at' => date('Y-m-d H:i:s', strtotime('-2 months'))],
+            ['user_id' => 5, 'tenant_id' => 2, 'role' => 'admin', 'employee_role' => null, 'created_at' => date('Y-m-d H:i:s', strtotime('-2 months'))],
+            ['user_id' => 6, 'tenant_id' => 2, 'role' => 'employee', 'employee_role' => 'receptionist', 'created_at' => date('Y-m-d H:i:s', strtotime('-1 months'))],
+        ];
+        $db->table('user_tenants')->insertBatch($userTenants);
+
         // 4. SEED CLIENTS (Tutors)
         $clients = [
             [
@@ -188,10 +237,10 @@ class DatabaseSeeder extends Seeder
         ];
         $db->table('client_tenants')->insertBatch($clientTenants);
 
-        // 6. SEED PETS
+        // 6. SEED PETS (Unified Pet Passport - pets belong to client, linked via pet_tenants)
         $pets = [
             [
-                'tenant_id'            => 1,
+                'tenant_id'            => null,
                 'client_id'            => 1, // Erick
                 'name'                 => 'Luke',
                 'breed'                => 'Golden Retriever',
@@ -204,7 +253,7 @@ class DatabaseSeeder extends Seeder
                 'updated_at'           => date('Y-m-d H:i:s', strtotime('-3 months'))
             ],
             [
-                'tenant_id'            => 1,
+                'tenant_id'            => null,
                 'client_id'            => 1, // Erick
                 'name'                 => 'Mel',
                 'breed'                => 'Shih Tzu',
@@ -217,7 +266,7 @@ class DatabaseSeeder extends Seeder
                 'updated_at'           => date('Y-m-d H:i:s', strtotime('-3 months'))
             ],
             [
-                'tenant_id'            => 1,
+                'tenant_id'            => null,
                 'client_id'            => 2, // Mariana
                 'name'                 => 'Thor',
                 'breed'                => 'Pastor Alemão',
@@ -232,23 +281,14 @@ class DatabaseSeeder extends Seeder
         ];
         $db->table('pets')->insertBatch($pets);
 
-        // Also add Pet 1 (Luke) to Tenant 2, since clients can interact with multiple tenants
-        // Luke exists in database but the N:N pet profile is represented inside the Tenant.
-        // Let's create Luke's record for Tenant 2 as well (multi-tenant pet representation)
-        $petTenant2 = [
-            'tenant_id'            => 2,
-            'client_id'            => 1, // Erick
-            'name'                 => 'Luke',
-            'breed'                => 'Golden Retriever',
-            'size'                 => 'large',
-            'temperament'          => 'Super dócil, ativo e muito carinhoso',
-            'medical_restrictions' => 'Nenhuma',
-            'allergies'            => 'Alergia a shampoos com fragrância forte de coco',
-            'photo'                => null,
-            'created_at'           => date('Y-m-d H:i:s', strtotime('-2 months')),
-            'updated_at'           => date('Y-m-d H:i:s', strtotime('-2 months'))
+        // Link unique pets to establishments via pet_tenants (Luke attends both Tenant 1 and Tenant 2!)
+        $petTenants = [
+            ['pet_id' => 1, 'tenant_id' => 1, 'internal_notes' => 'Gosta de petisco de frango após o banho.', 'created_at' => date('Y-m-d H:i:s', strtotime('-3 months'))],
+            ['pet_id' => 1, 'tenant_id' => 2, 'internal_notes' => 'Dorme bem na ala de porte grande.', 'created_at' => date('Y-m-d H:i:s', strtotime('-2 months'))],
+            ['pet_id' => 2, 'tenant_id' => 1, 'internal_notes' => 'Usar soprador em velocidade baixa.', 'created_at' => date('Y-m-d H:i:s', strtotime('-3 months'))],
+            ['pet_id' => 3, 'tenant_id' => 1, 'internal_notes' => 'Entrada preferencial sem outros cães no balcão.', 'created_at' => date('Y-m-d H:i:s', strtotime('-2 months'))],
         ];
-        $db->table('pets')->insert($petTenant2);
+        $db->table('pet_tenants')->insertBatch($petTenants);
 
         // 7. SEED SERVICES
         $services = [
@@ -350,7 +390,7 @@ class DatabaseSeeder extends Seeder
             // One active check-in in Tenant 2 (Hotel)
             [
                 'tenant_id'     => 2,
-                'pet_id'        => 4, // Luke's duplicate ID in Tenant 2 (which should be 4 since insert order was 1, 2, 3 and then Luke in Tenant 2 is 4)
+                'pet_id'        => 1, // Luke (unified passport ID 1)
                 'checkin_time'  => date('Y-m-d H:i:s', strtotime('-1 day 14:00:00')),
                 'checkout_time' => null,
                 'status'        => 'active'
@@ -439,7 +479,7 @@ class DatabaseSeeder extends Seeder
             [
                 'bill_id'     => 3,
                 'service_id'  => 6, // Diária de Hospedagem (130.00)
-                'pet_id'      => 4, // Luke (ID 4 in Tenant 2)
+                'pet_id'      => 1, // Luke (unified passport ID 1)
                 'price'       => 130.00,
                 'employee_id' => 6, // Lucas Recepcionista
                 'consumed_at' => date('Y-m-d 12:00:00', strtotime('-4 days'))
@@ -447,7 +487,7 @@ class DatabaseSeeder extends Seeder
             [
                 'bill_id'     => 3,
                 'service_id'  => 6, // Diária de Hospedagem (130.00)
-                'pet_id'      => 4, // Luke (ID 4 in Tenant 2)
+                'pet_id'      => 1, // Luke (unified passport ID 1)
                 'price'       => 130.00,
                 'employee_id' => 6, // Lucas Recepcionista
                 'consumed_at' => date('Y-m-d 12:00:00', strtotime('-3 days'))

@@ -1,0 +1,27 @@
+{
+  "name": "Maszkot Tutor — Passaporte Digital do Pet",
+  "short_name": "Maszkot Pet",
+  "description": "Passaporte digital do seu pet, carteirinha de vacinação, mapa de parceiros, agendamentos online e faturas.",
+  "start_url": "/meu-pet/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "pt-BR",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

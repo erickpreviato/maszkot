@@ -1,6 +1,6 @@
 <?= $this->extend('layouts/business') ?>
 
-<?= $this->section('title') ?>Equipe e Acessos (RBAC)<?= $this->endSection() ?>
+<?= $this->section('title') ?>Equipe e Acessos<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -17,14 +17,14 @@
 
 <?php if (session()->getFlashdata('success')): ?>
     <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
-        <i class="fas fa-check-circle me-2"></i> <?= session()->getFlashdata('success') ?>
+        <i class="fas fa-check-circle me-2"></i> <?= esc(session()->getFlashdata('success')) ?>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 <?php endif; ?>
 
 <?php if (session()->getFlashdata('error')): ?>
     <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
-        <i class="fas fa-exclamation-triangle me-2"></i> <?= session()->getFlashdata('error') ?>
+        <i class="fas fa-exclamation-triangle me-2"></i> <?= esc(session()->getFlashdata('error')) ?>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 <?php endif; ?>
@@ -47,20 +47,12 @@
                     <?php foreach ($employees as $emp): ?>
                         <tr>
                             <td>
-                                <div class="fw-bold text-dark fs-6"><?= $emp->name ?></div>
+                                <div class="fw-bold text-dark fs-6"><?= esc($emp->name) ?></div>
                             </td>
-                            <td><?= $emp->email ?></td>
+                            <td><?= esc($emp->email) ?></td>
                             <td>
                                 <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 py-2 px-3">
-                                    <?php 
-                                        switch ($emp->employee_role) {
-                                            case 'veterinarian': echo 'Veterinário'; break;
-                                            case 'groomer': echo 'Banhador / Tosador'; break;
-                                            case 'trainer': echo 'Adestrador / Monitor'; break;
-                                            case 'receptionist': echo 'Recepcionista'; break;
-                                            default: echo 'Funcionário Geral'; break;
-                                        }
-                                    ?>
+                                    <?= esc(\App\Libraries\Rbac::getRoleLabel($emp->employee_role)) ?>
                                 </span>
                             </td>
                             <td class="text-secondary"><?= $emp->role === 'admin' ? 'Administrador da Loja' : 'Colaborador Operacional' ?></td>
@@ -70,10 +62,10 @@
                                 </span>
                             </td>
                             <td class="text-end">
-                                <a href="/business/employees/edit/<?= $emp->id ?>" class="btn btn-outline-dark btn-sm me-2" style="border-radius: 8px;">
+                                <a href="/business/employees/edit/<?= (int) $emp->id ?>" class="btn btn-outline-dark btn-sm me-2" style="border-radius: 8px;">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <form action="/business/employees/delete/<?= $emp->id ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente remover este colaborador?')">
+                                <form action="/business/employees/delete/<?= (int) $emp->id ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente remover este colaborador?')">
                                     <?= csrf_field() ?>
                                     <button type="submit" class="btn btn-outline-danger btn-sm" style="border-radius: 8px;">
                                         <i class="fas fa-trash"></i>

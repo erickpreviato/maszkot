@@ -3,6 +3,17 @@
 <?= $this->section('title') ?>Extrato Anual de Gastos<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div>
+        <h3 class="text-dark fw-bold mb-0">Extrato de Gastos do Pet</h3>
+        <span class="small text-muted">Acompanhe quanto você investe em estética, estadia e saúde.</span>
+    </div>
+    <div class="btn-group btn-group-sm" role="group">
+        <a href="/meu-pet/spending" class="btn <?= empty($scopeAll) ? 'btn-dark' : 'btn-outline-dark' ?>">Estabelecimento Ativo</a>
+        <a href="/meu-pet/spending?scope=all" class="btn <?= !empty($scopeAll) ? 'btn-dark' : 'btn-outline-dark' ?>">Consolidado (Todas as Lojas)</a>
+    </div>
+</div>
+
 <div class="row g-4 justify-content-center">
     <!-- Graph -->
     <div class="col-lg-6">
@@ -13,7 +24,7 @@
                 <canvas id="spendingChart"></canvas>
             </div>
             
-            <p class="text-muted small mt-3">Gráfico com base nas faturas pagas e comandas consolidadas do ano corrente de 2026.</p>
+            <p class="text-muted small mt-3">Gráfico com base nas faturas pagas e comandas consolidadas.</p>
         </div>
     </div>
 
@@ -24,7 +35,6 @@
             <div class="text-muted small mb-4">Veja onde você mais investe na felicidade e bem-estar do seu pet:</div>
 
             <div class="d-flex flex-column gap-3">
-                <!-- Estética / Banho e Tosa -->
                 <div class="p-3 rounded-3 d-flex align-items-center justify-content-between" style="background: #f8fafc; border: 1px solid var(--border-color);">
                     <div class="d-flex align-items-center">
                         <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
@@ -35,10 +45,9 @@
                             <div class="small text-muted mt-1">Higiene e tosa completa</div>
                         </div>
                     </div>
-                    <span class="fw-bold text-dark">R$ <?= number_format($spendData['esthetic'], 2, ',', '.') ?></span>
+                    <span class="fw-bold text-dark">R$ <?= number_format((float) $spendData['esthetic'], 2, ',', '.') ?></span>
                 </div>
 
-                <!-- Hospedagem & Creche -->
                 <div class="p-3 rounded-3 d-flex align-items-center justify-content-between" style="background: #f8fafc; border: 1px solid var(--border-color);">
                     <div class="d-flex align-items-center">
                         <div class="bg-success bg-opacity-10 text-success rounded-3 p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
@@ -49,10 +58,9 @@
                             <div class="small text-muted mt-1">Diárias e pacotes mensais</div>
                         </div>
                     </div>
-                    <span class="fw-bold text-dark">R$ <?= number_format($spendData['hotel'], 2, ',', '.') ?></span>
+                    <span class="fw-bold text-dark">R$ <?= number_format((float) $spendData['hotel'], 2, ',', '.') ?></span>
                 </div>
 
-                <!-- Saúde & Outros -->
                 <div class="p-3 rounded-3 d-flex align-items-center justify-content-between" style="background: #f8fafc; border: 1px solid var(--border-color);">
                     <div class="d-flex align-items-center">
                         <div class="bg-warning bg-opacity-10 text-warning rounded-3 p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
@@ -63,16 +71,16 @@
                             <div class="small text-muted mt-1">Consultas, vacinas e extras</div>
                         </div>
                     </div>
-                    <span class="fw-bold text-dark">R$ <?= number_format($spendData['other'], 2, ',', '.') ?></span>
+                    <span class="fw-bold text-dark">R$ <?= number_format((float) $spendData['other'], 2, ',', '.') ?></span>
                 </div>
             </div>
 
             <hr class="my-4" style="border-color: var(--border-color);">
 
             <div class="d-flex justify-content-between align-items-center">
-                <span class="text-muted small fw-bold">Total Acumulado Anual:</span>
+                <span class="text-muted small fw-bold">Total Acumulado:</span>
                 <span class="fs-4 fw-bold text-success">
-                    R$ <?= number_format($spendData['esthetic'] + $spendData['hotel'] + $spendData['other'], 2, ',', '.') ?>
+                    R$ <?= number_format((float) ($spendData['esthetic'] + $spendData['hotel'] + $spendData['other']), 2, ',', '.') ?>
                 </span>
             </div>
         </div>
@@ -90,15 +98,11 @@
             labels: ['Estética', 'Estadia', 'Saúde & Outros'],
             datasets: [{
                 data: [
-                    <?= $spendData['esthetic'] ?>,
-                    <?= $spendData['hotel'] ?>,
-                    <?= $spendData['other'] ?>
+                    <?= json_encode((float) $spendData['esthetic']) ?>,
+                    <?= json_encode((float) $spendData['hotel']) ?>,
+                    <?= json_encode((float) $spendData['other']) ?>
                 ],
-                backgroundColor: [
-                    '#f43f5e', // rose
-                    '#10b981', // emerald
-                    '#f59e0b'  // amber
-                ],
+                backgroundColor: ['#f43f5e', '#10b981', '#f59e0b'],
                 borderColor: '#ffffff',
                 borderWidth: 2
             }]
@@ -111,10 +115,7 @@
                     position: 'bottom',
                     labels: {
                         color: '#64748b',
-                        font: {
-                            family: 'Outfit',
-                            size: 12
-                        }
+                        font: { family: 'Outfit', size: 12 }
                     }
                 }
             }

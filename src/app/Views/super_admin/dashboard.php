@@ -110,11 +110,11 @@
                             <?php foreach ($recentTenants as $tenant): ?>
                                 <tr>
                                     <td>
-                                        <div class="fw-bold text-dark"><?= $tenant->company_name ?></div>
+                                        <div class="fw-bold text-dark"><?= esc($tenant->company_name) ?></div>
                                     </td>
-                                    <td class="text-secondary"><?= $tenant->cnpj_cpf ?></td>
+                                    <td class="text-secondary"><?= esc($tenant->cnpj_cpf) ?></td>
                                     <td>
-                                        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 py-2 px-3 fw-semibold"><?= $tenant->plan_name ?? 'Nenhum' ?></span>
+                                        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 py-2 px-3 fw-semibold"><?= esc($tenant->plan_name ?? 'Nenhum') ?></span>
                                     </td>
                                     <td class="text-secondary"><?= date('d/m/Y H:i', strtotime($tenant->created_at)) ?></td>
                                     <td>
@@ -150,10 +150,10 @@
     new Chart(ctx, {
         type: 'line',
         data: {
-            labels: ['Dez', 'Jan', 'Fev', 'Mar', 'Abr', 'Mai'],
+            labels: <?= json_encode($chartLabels ?? ['Dez', 'Jan', 'Fev', 'Mar', 'Abr', 'Mai']) ?>,
             datasets: [{
-                label: 'Receita Recorrente (R$)',
-                data: [350, 597, 850, 990, 1189, <?= $mrr ?>],
+                label: 'Receita SaaS (R$)',
+                data: <?= json_encode($chartValues ?? [0, 0, 0, 0, 0, $mrr]) ?>,
                 backgroundColor: purpleGradient,
                 borderColor: '#4f46e5',
                 borderWidth: 3,

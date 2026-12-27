@@ -4,8 +4,8 @@
 
 <?= $this->section('content') ?>
 <div class="text-center mb-4">
-    <div class="auth-logo">
-        <i class="fas fa-store"></i> Maszkot
+    <div class="auth-logo" style="background: none; -webkit-text-fill-color: initial;">
+        <img src="/img/logo-dark-bg.png" alt="Maszkot" style="height: 44px; width: auto;">
     </div>
     <div class="auth-subtitle">Painel de Estabelecimentos</div>
 </div>
@@ -15,13 +15,13 @@
 
     <?php if (session()->getFlashdata('error')): ?>
         <div class="alert alert-danger mb-3">
-            <i class="fas fa-exclamation-triangle me-2"></i> <?= session()->getFlashdata('error') ?>
+            <i class="fas fa-exclamation-triangle me-2"></i> <?= esc(session()->getFlashdata('error')) ?>
         </div>
     <?php endif; ?>
 
     <?php if (session()->getFlashdata('success')): ?>
         <div class="alert alert-success mb-3">
-            <i class="fas fa-check-circle me-2"></i> <?= session()->getFlashdata('success') ?>
+            <i class="fas fa-check-circle me-2"></i> <?= esc(session()->getFlashdata('success')) ?>
         </div>
     <?php endif; ?>
 

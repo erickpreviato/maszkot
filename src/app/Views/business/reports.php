@@ -26,11 +26,11 @@
                                     #<?= $idx + 1 ?>
                                 </div>
                                 <div>
-                                    <div class="fw-bold text-dark small"><?= $rank->name ?></div>
-                                    <div class="small text-muted mt-1"><?= $rank->volume ?> atendimentos</div>
+                                    <div class="fw-bold text-dark small"><?= esc($rank->name) ?></div>
+                                    <div class="small text-muted mt-1"><?= (int) $rank->volume ?> atendimentos</div>
                                 </div>
                             </div>
-                            <span class="fw-bold text-success">R$ <?= number_format($rank->total_revenue, 2, ',', '.') ?></span>
+                            <span class="fw-bold text-success">R$ <?= number_format((float) $rank->total_revenue, 2, ',', '.') ?></span>
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>
@@ -64,16 +64,16 @@
                             <?php foreach ($overdueBills as $bill): ?>
                                 <tr>
                                     <td>
-                                        <div class="fw-bold text-dark"><?= $bill->tutor_name ?></div>
+                                        <div class="fw-bold text-dark"><?= esc($bill->tutor_name) ?></div>
                                     </td>
-                                    <td class="text-success"><i class="fab fa-whatsapp me-1"></i> <?= $bill->phone ?></td>
+                                    <td class="text-success"><i class="fab fa-whatsapp me-1"></i> <?= esc($bill->phone) ?></td>
                                     <td class="text-secondary"><?= date('d/m/Y', strtotime($bill->cycle_start)) ?> a <?= date('d/m/Y', strtotime($bill->cycle_end)) ?></td>
-                                    <td class="fw-bold text-danger">R$ <?= number_format($bill->total_amount, 2, ',', '.') ?></td>
+                                    <td class="fw-bold text-danger">R$ <?= number_format((float) $bill->total_amount, 2, ',', '.') ?></td>
                                     <td>
                                         <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-3 py-2 rounded-2">Vencida / Atrasada</span>
                                     </td>
                                     <td class="text-end">
-                                        <a href="https://api.whatsapp.com/send?phone=<?= $bill->phone ?>&text=Ol%C3%A1%2C+precisamos+conversar+sobre+a+sua+fatura+em+atraso+no+Maszkot." target="_blank" class="btn btn-outline-success btn-sm">
+                                        <a href="https://api.whatsapp.com/send?phone=<?= urlencode(preg_replace('/\D+/', '', (string) $bill->phone)) ?>&text=Ol%C3%A1%2C+precisamos+conversar+sobre+a+sua+fatura+em+atraso+no+Maszkot." target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm">
                                             <i class="fab fa-whatsapp me-1"></i> Cobrar WhatsApp
                                         </a>
                                     </td>

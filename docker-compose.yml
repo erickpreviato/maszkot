@@ -10,6 +10,7 @@ services:
       - ./src:/var/www/html
     depends_on:
       - db
+      - smtp4dev
 
   db:
     container_name: maszkot-db
@@ -24,5 +25,28 @@ services:
     volumes:
       - db_data:/var/lib/mysql
 
+  smtp4dev:
+    container_name: maszkot-smtp4dev
+    image: rnwood/smtp4dev:v3
+    ports:
+      - "5000:80"
+      - "2525:25"
+    volumes:
+      - smtp4dev_data:/smtp4dev
+
+  worker:
+    container_name: maszkot-worker
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sh -c "while true; do php /var/www/html/spark maszkot:emails; sleep 60; done"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+      - smtp4dev
+    restart: unless-stopped
+
 volumes:
   db_data:
+  smtp4dev_data:

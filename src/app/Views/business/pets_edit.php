@@ -6,9 +6,13 @@
 <div class="row justify-content-center">
     <div class="col-lg-6">
         <div class="dashboard-card">
-            <h4 class="text-dark fw-bold mb-4"><i class="fas fa-edit text-primary me-2"></i> Editar Pet: <?= $pet->name ?></h4>
+            <h4 class="text-dark fw-bold mb-4"><i class="fas fa-edit text-primary me-2"></i> Editar Pet: <?= esc($pet->name) ?></h4>
 
-            <form action="/business/pets/edit/<?= $pet->id ?>" method="post" enctype="multipart/form-data">
+            <?php if (session()->getFlashdata('error')): ?>
+                <div class="alert alert-danger mb-3"><?= esc(session()->getFlashdata('error')) ?></div>
+            <?php endif; ?>
+
+            <form action="/business/pets/edit/<?= (int) $pet->id ?>" method="post" enctype="multipart/form-data">
                 <?= csrf_field() ?>
                 
                 <div class="mb-3">
@@ -16,17 +20,17 @@
                     <select name="client_id" id="client_id" class="form-control form-control-glass" required style="background: #fff;">
                         <option value="">Selecione o Tutor...</option>
                         <?php foreach ($clients as $client): ?>
-                            <option value="<?= $client->id ?>" <?= $pet->client_id == $client->id ? 'selected' : '' ?>><?= $client->name ?></option>
+                            <option value="<?= (int) $client->id ?>" <?= $pet->client_id == $client->id ? 'selected' : '' ?>><?= esc($client->name) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="mb-3">
                     <label for="name" class="form-label">Nome do Pet</label>
-                    <input type="text" name="name" id="name" class="form-control form-control-glass" required placeholder="Luke" value="<?= $pet->name ?>">
+                    <input type="text" name="name" id="name" class="form-control form-control-glass" required placeholder="Luke" value="<?= esc($pet->name) ?>">
                 </div>
                 <div class="mb-3">
                     <label for="breed" class="form-label">Raça</label>
-                    <input type="text" name="breed" id="breed" class="form-control form-control-glass" placeholder="Golden Retriever" value="<?= $pet->breed ?>">
+                    <input type="text" name="breed" id="breed" class="form-control form-control-glass" placeholder="Golden Retriever" value="<?= esc($pet->breed) ?>">
                 </div>
                 <div class="mb-3">
                     <label for="size" class="form-label">Porte</label>
@@ -38,19 +42,23 @@
                 </div>
                 <div class="mb-3">
                     <label for="temperament" class="form-label">Temperamento</label>
-                    <input type="text" name="temperament" id="temperament" class="form-control form-control-glass" placeholder="Super dócil, brincalhão..." value="<?= $pet->temperament ?>">
+                    <input type="text" name="temperament" id="temperament" class="form-control form-control-glass" placeholder="Super dócil, brincalhão..." value="<?= esc($pet->temperament) ?>">
                 </div>
                 <div class="mb-3">
                     <label for="allergies" class="form-label">Alergias</label>
-                    <textarea name="allergies" id="allergies" class="form-control form-control-glass" rows="2" placeholder="Shampoos de coco, alergia alimentar..."><?= $pet->allergies ?></textarea>
+                    <textarea name="allergies" id="allergies" class="form-control form-control-glass" rows="2" placeholder="Shampoos de coco, alergia alimentar..."><?= esc($pet->allergies) ?></textarea>
                 </div>
                 <div class="mb-3">
                     <label for="medical_restrictions" class="form-label">Restrições Médicas / Recomendações</label>
-                    <textarea name="medical_restrictions" id="medical_restrictions" class="form-control form-control-glass" rows="2" placeholder="Problemas cardíacos, problemas na coluna..."><?= $pet->medical_restrictions ?></textarea>
+                    <textarea name="medical_restrictions" id="medical_restrictions" class="form-control form-control-glass" rows="2" placeholder="Problemas cardíacos, problemas na coluna..."><?= esc($pet->medical_restrictions) ?></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="internal_notes" class="form-label">Notas Internas da Loja (Privado — não visível para outras lojas)</label>
+                    <textarea name="internal_notes" id="internal_notes" class="form-control form-control-glass" rows="2" placeholder="Observações internas da equipe..."><?= esc($pet->internal_notes ?? '') ?></textarea>
                 </div>
                 <div class="mb-4">
-                    <label for="photo" class="form-label">Atualizar Foto do Pet</label>
-                    <input type="file" name="photo" id="photo" class="form-control form-control-glass">
+                    <label for="photo" class="form-label">Atualizar Foto do Pet (JPG, PNG ou WEBP — máx. 3MB)</label>
+                    <input type="file" name="photo" id="photo" accept="image/jpeg,image/png,image/webp" class="form-control form-control-glass">
                 </div>
 
                 <div class="d-flex gap-2 justify-content-end border-top pt-3" style="border-color: var(--border-color);">

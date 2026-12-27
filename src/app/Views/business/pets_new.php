@@ -8,6 +8,10 @@
         <div class="dashboard-card">
             <h4 class="text-dark fw-bold mb-4"><i class="fas fa-plus text-primary me-2"></i> Cadastrar Pet</h4>
 
+            <?php if (session()->getFlashdata('error')): ?>
+                <div class="alert alert-danger mb-3"><?= esc(session()->getFlashdata('error')) ?></div>
+            <?php endif; ?>
+
             <form action="/business/pets/new" method="post" enctype="multipart/form-data">
                 <?= csrf_field() ?>
                 
@@ -16,7 +20,7 @@
                     <select name="client_id" id="client_id" class="form-control form-control-glass" required style="background: #fff;">
                         <option value="">Selecione o Tutor...</option>
                         <?php foreach ($clients as $client): ?>
-                            <option value="<?= $client->id ?>"><?= $client->name ?></option>
+                            <option value="<?= (int) $client->id ?>" <?= old('client_id') == $client->id ? 'selected' : '' ?>><?= esc($client->name) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -48,9 +52,13 @@
                     <label for="medical_restrictions" class="form-label">Restrições Médicas / Recomendações</label>
                     <textarea name="medical_restrictions" id="medical_restrictions" class="form-control form-control-glass" rows="2" placeholder="Problemas cardíacos, problemas na coluna..."></textarea>
                 </div>
+                <div class="mb-3">
+                    <label for="internal_notes" class="form-label">Notas Internas da Loja (Privado — não visível para outras lojas)</label>
+                    <textarea name="internal_notes" id="internal_notes" class="form-control form-control-glass" rows="2" placeholder="Ex: Prefere secar com toalha, fica agitado no soprador..."><?= esc(old('internal_notes')) ?></textarea>
+                </div>
                 <div class="mb-4">
-                    <label for="photo" class="form-label">Foto do Pet</label>
-                    <input type="file" name="photo" id="photo" class="form-control form-control-glass">
+                    <label for="photo" class="form-label">Foto do Pet (JPG, PNG ou WEBP — máx. 3MB)</label>
+                    <input type="file" name="photo" id="photo" accept="image/jpeg,image/png,image/webp" class="form-control form-control-glass">
                 </div>
 
                 <div class="d-flex gap-2 justify-content-end border-top pt-3" style="border-color: var(--border-color);">

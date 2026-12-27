@@ -11,14 +11,14 @@
             
             <?php if (session()->getFlashdata('success')): ?>
                 <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
-                    <i class="fas fa-check-circle me-1"></i> <?= session()->getFlashdata('success') ?>
+                    <i class="fas fa-check-circle me-1"></i> <?= esc(session()->getFlashdata('success')) ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             <?php endif; ?>
 
             <?php if (session()->getFlashdata('error')): ?>
                 <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
-                    <i class="fas fa-exclamation-triangle me-1"></i> <?= session()->getFlashdata('error') ?>
+                    <i class="fas fa-exclamation-triangle me-1"></i> <?= esc(session()->getFlashdata('error')) ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             <?php endif; ?>
@@ -31,7 +31,7 @@
                     <select name="client_id" id="client_id" class="form-control form-control-glass" required>
                         <option value="">Selecione...</option>
                         <?php foreach ($clients as $c): ?>
-                            <option value="<?= $c->id ?>"><?= $c->name ?></option>
+                            <option value="<?= (int) $c->id ?>"><?= esc($c->name) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -48,8 +48,8 @@
                     <select name="service_id" id="service_id" class="form-control form-control-glass" required onchange="updateServiceHint()">
                         <option value="">Selecione...</option>
                         <?php foreach ($services as $s): ?>
-                            <option value="<?= $s->id ?>" data-price="<?= $s->price ?>" data-recurrence="<?= $s->recurrence ?>" data-name="<?= $s->name ?>">
-                                <?= $s->name ?> (R$ <?= number_format($s->price, 2, ',', '.') ?>)
+                            <option value="<?= (int) $s->id ?>" data-price="<?= esc($s->price) ?>" data-recurrence="<?= esc($s->recurrence) ?>" data-name="<?= esc($s->name) ?>">
+                                <?= esc($s->name) ?> (R$ <?= number_format((float) $s->price, 2, ',', '.') ?>)
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -60,7 +60,7 @@
                     <select name="employee_id" id="employee_id" class="form-control form-control-glass">
                         <option value="">Não especificado</option>
                         <?php foreach ($employees as $e): ?>
-                            <option value="<?= $e->id ?>"><?= $e->name ?></option>
+                            <option value="<?= (int) $e->id ?>"><?= esc($e->name) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -86,6 +86,17 @@
                     </div>
                 </div>
 
+                <div class="mb-4">
+                    <label for="payment_method" class="form-label text-dark fw-semibold">Forma de Pagamento (se Avulsa)</label>
+                    <select name="payment_method" id="payment_method" class="form-control form-control-glass">
+                        <option value="pix">Pix</option>
+                        <option value="credit_card">Cartão de Crédito</option>
+                        <option value="debit_card">Cartão de Débito</option>
+                        <option value="cash">Dinheiro</option>
+                        <option value="gateway">Link de Pagamento / Gateway</option>
+                    </select>
+                </div>
+
                 <button type="submit" class="btn btn-premium w-100 py-3">
                     <i class="fas fa-cash-register me-2"></i> Confirmar Lançamento
                 </button>
@@ -106,10 +117,10 @@
                                 <button class="accordion-button collapsed px-4 py-3 text-dark d-flex align-items-center justify-content-between" type="button" data-bs-toggle="collapse" data-bs-target="#collapse_<?= $b->id ?>" aria-expanded="false" aria-controls="collapse_<?= $b->id ?>" style="background: #f8fafc; box-shadow: none;">
                                     <div class="d-flex align-items-center flex-grow-1">
                                         <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 38px; height: 38px; font-size: 0.9rem; background: var(--primary-gradient) !important;">
-                                            <?= strtoupper(substr($b->tutor_name, 0, 2)) ?>
+                                            <?= esc(strtoupper(substr($b->tutor_name, 0, 2))) ?>
                                         </div>
                                         <div>
-                                            <div class="fw-bold text-dark fs-6"><?= $b->tutor_name ?></div>
+                                            <div class="fw-bold text-dark fs-6"><?= esc($b->tutor_name) ?></div>
                                             <div class="text-muted small mt-1">
                                                 <?= $b->status === 'open' ? '<span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 px-2">Comanda Aberta</span>' : ($b->status === 'closed' ? '<span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-2">Aguardando Pagamento</span>' : '<span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2">Quitada / Paga</span>') ?>
                                                 <?php if ($b->cycle_start): ?>
@@ -140,31 +151,61 @@
                                             <tbody>
                                                 <?php foreach ($b->items as $item): ?>
                                                     <tr>
-                                                        <td><strong class="text-dark"><?= $item->pet_name ?></strong></td>
-                                                        <td class="text-secondary"><?= $item->service_name ?></td>
+                                                        <td><strong class="text-dark"><?= esc($item->pet_name) ?></strong></td>
+                                                        <td class="text-secondary"><?= esc($item->service_name) ?></td>
                                                         <td class="text-secondary"><?= date('d/m/Y H:i', strtotime($item->consumed_at)) ?></td>
-                                                        <td class="text-end text-dark fw-semibold">R$ <?= number_format($item->price, 2, ',', '.') ?></td>
+                                                        <td class="text-end text-dark fw-semibold">R$ <?= number_format((float) $item->price, 2, ',', '.') ?></td>
                                                     </tr>
                                                 <?php endforeach; ?>
                                             </tbody>
                                         </table>
                                     </div>
  
-                                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: var(--border-color);">
-                                        <span class="text-muted small">Contato do Tutor: <strong class="text-success"><i class="fab fa-whatsapp me-1"></i> <?= $b->tutor_phone ?></strong></span>
-                                        <div class="d-flex gap-2">
-                                            <?php if ($b->status === 'open'): ?>
-                                                <form action="/business/billing/close/<?= $b->id ?>" method="post" class="d-inline">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 pt-3 border-top" style="border-color: var(--border-color);">
+                                        <span class="text-muted small">Contato do Tutor: <strong class="text-success"><i class="fab fa-whatsapp me-1"></i> <?= esc($b->tutor_phone) ?></strong></span>
+                                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                                            <?php if (!empty($b->payment_url) && $b->status !== 'paid'): ?>
+                                                <?php if (str_starts_with((string) $b->payment_url, 'pix://')): ?>
+                                                    <span class="badge bg-success bg-opacity-10 text-success border px-2 py-2">Pix: <?= esc(substr($b->payment_url, 6)) ?></span>
+                                                <?php else: ?>
+                                                    <a href="<?= esc($b->payment_url) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">
+                                                        <i class="fas fa-external-link-alt me-1"></i> Abrir Link (<?= esc($providerMeta[$b->gateway_provider]['name'] ?? $b->gateway_provider) ?>)
+                                                    </a>
+                                                <?php endif; ?>
+                                            <?php endif; ?>
+
+                                            <?php if ($b->status !== 'paid' && !empty($activeGateways) && (float) $b->total_amount > 0): ?>
+                                                <form action="/business/billing/checkout/<?= (int) $b->id ?>" method="post" class="d-inline-flex gap-1 align-items-center">
                                                     <?= csrf_field() ?>
-                                                    <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Deseja FECHAR o ciclo da comanda e enviar fatura via WhatsApp simulado?')">
+                                                    <select name="provider" class="form-select form-select-sm" style="width: auto;">
+                                                        <?php foreach ($activeGateways as $gw): ?>
+                                                            <option value="<?= esc($gw->provider) ?>"><?= esc($providerMeta[$gw->provider]['name'] ?? $gw->provider) ?></option>
+                                                        <?php endforeach; ?>
+                                                    </select>
+                                                    <button type="submit" class="btn btn-outline-dark btn-sm">
+                                                        <i class="fas fa-link me-1"></i> Cobrar Online
+                                                    </button>
+                                                </form>
+                                            <?php endif; ?>
+
+                                            <?php if ($b->status === 'open'): ?>
+                                                <form action="/business/billing/close/<?= (int) $b->id ?>" method="post" class="d-inline">
+                                                    <?= csrf_field() ?>
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Deseja FECHAR o ciclo da comanda e notificar o tutor?')">
                                                         <i class="fas fa-file-invoice me-1"></i> Fechar Ciclo & Notificar
                                                     </button>
                                                 </form>
                                             <?php elseif ($b->status === 'closed' || $b->status === 'overdue'): ?>
-                                                <form action="/business/billing/pay/<?= $b->id ?>" method="post" class="d-inline">
+                                                <form action="/business/billing/pay/<?= (int) $b->id ?>" method="post" class="d-inline-flex gap-1 align-items-center">
                                                     <?= csrf_field() ?>
-                                                    <button type="submit" class="btn btn-success text-white btn-sm" onclick="return confirm('Deseja registrar o PAGAMENTO desta fatura?')">
-                                                        <i class="fas fa-hand-holding-dollar me-1"></i> Registrar Recebimento
+                                                    <select name="payment_method" class="form-select form-select-sm" style="width: auto;">
+                                                        <option value="pix">Pix</option>
+                                                        <option value="credit_card">Crédito</option>
+                                                        <option value="debit_card">Débito</option>
+                                                        <option value="cash">Dinheiro</option>
+                                                    </select>
+                                                    <button type="submit" class="btn btn-success text-white btn-sm" onclick="return confirm('Deseja registrar o PAGAMENTO desta fatura no Caixa?')">
+                                                        <i class="fas fa-hand-holding-dollar me-1"></i> Receber
                                                     </button>
                                                 </form>
                                             <?php endif; ?>
